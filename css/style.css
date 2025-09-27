@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    overflow: hidden;
+    background-image: url('../assets/images/nairobi-skyline.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.game-container {
+    position: relative;
+    width: 1000px;
+    height: 700px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    background: linear-gradient(to bottom, #87CEEB, #1a1a2e);
+    display: block;
+}
+
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.score-display, .lives-display {
+    position: absolute;
+    top: 20px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.score-display {
+    left: 20px;
+}
+
+.lives-display {
+    right: 20px;
+}
+
+.game-title {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    color: #FFD700;
+    font-size: 42px;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.controls-info {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+}
+
+.nairobi-skyline {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background-image: url('../assets/images/nairobi-skyline.png');
+    background-size: cover;
+    background-position: center bottom;
+    opacity: 0.8;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    transition: opacity 0.5s;
+    text-align: center;
+    padding: 20px;
+}
+
+.start-screen {
+    z-index: 10;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                url('../assets/images/nairobi-skyline.png');
+    background-size: cover;
+}
+
+.game-over-screen {
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pause-screen {
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    color: #FFD700;
+}
+
+.screen p {
+    font-size: 24px;
+    margin-bottom: 30px;
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+    font-size: 20px;
+}
+
+.feature {
+    background: rgba(255, 215, 0, 0.2);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border-left: 4px solid #FFD700;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 22px;
+    background: linear-gradient(to right, #FF8A00, #DA1B60);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    pointer-events: auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(to right, #FF9A00, #E91E63);
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+.hidden {
+    display: none;
+}
+
+.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Responsive design */
+@media (max-width: 1100px) {
+    .game-container {
+        width: 95vw;
+        height: calc(95vw * 0.7);
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: 100%;
+    }
+    
+    .screen h1 {
+        font-size: 40px;
+    }
+    
+    .screen p {
+        font-size: 18px;
+    }
+    
+    .btn {
+        font-size: 18px;
+        padding: 12px 30px;
+    }
+}

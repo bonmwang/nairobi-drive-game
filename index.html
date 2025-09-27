@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nairobi Drive - Kenyan Road Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="1000" height="700"></canvas>
+        
+        <div class="ui-overlay">
+            <div class="game-title">Nairobi Drive</div>
+            <div class="score-display">Score: <span id="score">0</span></div>
+            <div class="lives-display">Lives: <span id="lives">3</span></div>
+            <div class="controls-info">Use ← → arrow keys to navigate Nairobi traffic</div>
+            <div class="nairobi-skyline"></div>
+        </div>
+        
+        <div class="screen start-screen" id="startScreen">
+            <h1>Nairobi Drive</h1>
+            <p>Experience the thrill of driving through Nairobi streets! Avoid matatus, potholes, and other obstacles.</p>
+            <div class="feature-list">
+                <div class="feature">🚗 Drive through iconic Nairobi locations</div>
+                <div class="feature">🚌 Dodge matatus and obstacles</div>
+                <div class="feature">🌆 Enjoy Nairobi skyline scenery</div>
+                <div class="feature">🎯 Test your driving skills</div>
+            </div>
+            <button class="btn" id="startBtn">Start Driving</button>
+        </div>
+        
+        <div class="screen game-over-screen" id="gameOverScreen">
+            <h1>Game Over!</h1>
+            <p>Your score: <span id="finalScore">0</span></p>
+            <p id="gameOverMessage">Better luck next time on Nairobi roads!</p>
+            <button class="btn" id="restartBtn">Drive Again</button>
+        </div>
+        
+        <div class="screen pause-screen hidden" id="pauseScreen">
+            <h1>Game Paused</h1>
+            <p>Press ESC to continue your Nairobi adventure</p>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="engineSound" loop>
+        <source src="assets/sounds/engine.wav" type="audio/wav">
+    </audio>
+    <audio id="crashSound">
+        <source src="assets/sounds/crash.wav" type="audio/wav">
+    </audio>
+    <audio id="hornSound">
+        <source src="assets/sounds/horn.wav" type="audio/wav">
+    </audio>
+
+    <script src="js/utils.js"></script>
+    <script src="js/road.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
